@@ -1,6 +1,11 @@
 # setup-build-sources
 
-A mirror of the upstream source archives that
+Update notifications and a mirror for the third-party packages of
+[ubuntu-setup-script](https://github.com/droplinxuser/ubuntu-setup-script)
+servers.  See [Update notifications](#update-notifications) to be told about
+every new release, security releases marked.
+
+The mirror holds the upstream source archives that
 [ubuntu-setup-script](https://github.com/droplinxuser/ubuntu-setup-script)'s
 compiled builds download.  Since 1.22 every PHP, nginx and Valkey on a
 setup.sh host is built from source: php-fpm and the php CLI
@@ -16,14 +21,20 @@ or re-tagged upstream, a site down for hours, a mirror that stalls.
 
 * One **release per component**, tagged with the component's name:
   * PHP: `php` (the newest release of every series from 8.1 up), `redis`,
-    `igbinary`, `sqlite`, `icu` (built only for `intl`), and the libraries
+    `igbinary`, `sqlite`, `icu` (built only for `intl`), `mimalloc` (the
+    allocator), `imagemagick` and `imagick` (the opt-in imagick
+    extension), and the libraries
     PHP links: `openssl`, `pcre2`, `zlib-ng`, `zlib`, `libxml2`,
     `libsodium`, `gmp`, `libiconv`, `curl`, `libjpeg-turbo`, `libpng`,
     `libwebp`, `libzip`.
   * nginx: `nginx` (the newest mainline release, plus the fallback version
-    `tools/nginx-build.sh` names), `brotli`, `ngx-brotli`, and the shared
+    `tools/nginx-build.sh` names), `aws-lc` (its TLS library), `brotli`,
+    `ngx-brotli`, and the shared
     `openssl`, `pcre2` and `zlib-ng`.
   * Valkey: `valkey`.
+  * Elasticsearch: `elasticsearch`, the newest 9.x amd64 `.deb` of
+    Elastic's apt repository, checked against the apt index's SHA-256 and
+    Elastic's `.sha512`.  A copy only: servers install it with apt.
 * Its assets are the **unmodified** upstream archives under the file names
   the build tools use, plus a `SHA256SUMS` listing every one of them.
 * The `nginx` release also holds each tarball's nginx.org signature,
@@ -31,7 +42,9 @@ or re-tagged upstream, a site down for hours, a mirror that stalls.
 * Download URL: `https://github.com/droplinxuser/setup-build-sources/releases/download/<component>/<file>`.
 
 LLVM is not mirrored: its first source is apt.llvm.org and its second is
-LLVM's own GitHub release.
+LLVM's own GitHub release (a Linux tarball close to GitHub's 2 GiB asset
+limit).  MariaDB and the other Ubuntu packages come from Ubuntu's archive,
+which keeps every published version.  Both are watched (below).
 
 The `angie` release is left as it was for 1.21 hosts.  Nothing new is added
 to it.
@@ -71,9 +84,48 @@ at a fork.
 The archives are the projects' own source releases, redistributed unmodified
 under their own licences (PHP License, BSD-2-Clause for nginx, BSD-3-Clause
 for Valkey, Apache-2.0, MIT, zlib, Unicode, public domain for SQLite,
-LGPL/GPL, ...); each archive carries its licence file.  The scripts in this
+LGPL/GPL, Elastic License 2.0 / AGPL-3.0 / SSPL for Elasticsearch, ...);
+each archive carries its licence file.  The scripts in this
 repository are MIT-licensed (`LICENSE`).
 
 GitHub disables scheduled workflows in a repository with no activity for 60
 days (it e-mails the owner first); re-enable it under Actions, or run the
 workflow by hand.
+
+## Update notifications
+
+`watch.sh` runs every six hours (`.github/workflows/watch.yml`) and creates
+one **release per new upstream version** of everything a server runs.  On
+this repository choose **Watch → Custom → Releases**: GitHub then e-mails
+(and shows in the notification inbox) each one.  The title says what
+changed, and starts with **`[SECURITY]`** when it is a security update:
+
+| Watched | Source of the version | Security flag from |
+|---|---|---|
+| PHP, newest of every series from 8.1 | php.net (the servers' `latest_of`) | php.net's `security` tag |
+| nginx | nginx.org | `*) Security:` in nginx's CHANGES |
+| Valkey, OpenSSL (and 3.x for PHP 8.1), aws-lc, PCRE2, zlib-ng, zlib, libxml2, libsodium, GMP, libiconv, curl, libjpeg-turbo, libpng, libwebp, libzip, SQLite, ICU, phpredis, igbinary, ImageMagick, imagick, mimalloc, brotli, ngx_brotli | the servers' own `latest_of` | curl's `vuln.json`; elsewhere a CVE or security wording in the GitHub release notes |
+| LLVM/Clang (the compiler of the builds) | LLVM's releases, of the major apt.llvm.org carries | — |
+| Elasticsearch 9.x | Elastic's apt repository | — (links Elastic's security announcements) |
+| Node.js, the major setup.sh installs | nodejs.org | nodejs.org's `security` flag |
+| MariaDB, the kernel, microcode, OpenSSH, OpenSSL, glibc, systemd, sudo, ... (`ubuntu-packages.txt`) on every supported LTS from 22.04 | Launchpad: Release, Updates and Security pockets | published to the Security pocket |
+
+Each release names the old and new version, links the changelog, and says
+how to apply it:
+
+* **Source builds** (PHP, nginx, Valkey and their libraries): run
+  `setup.sh --optimize` on each server; it rebuilds with the new release.
+* **apt packages** (Ubuntu's, MariaDB, Elasticsearch, Node.js):
+  `--optimize` does **not** upgrade them.  Run
+  `apt-get update && apt-get upgrade` on each server (a kernel or microcode
+  update also needs a reboot).
+
+`versions.tsv` is the last version seen of each component (the workflow
+commits it).  A component seen for the first time, the whole list on the
+first run included, is recorded without a release, so the first
+notification is a real update.  To follow another Ubuntu package, add its
+**source** package name to `ubuntu-packages.txt`.  Run the workflow by hand
+with *dry run* ticked to see what it would announce.
+
+The `php`, `nginx`, ... releases above are the mirror; the
+`<component>-<version>` releases are the notifications and carry no files.

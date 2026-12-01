@@ -15,35 +15,21 @@
 set -Eeuo pipefail
 export LC_ALL=C
 REPO=${GITHUB_REPOSITORY:?run from GitHub Actions or set GITHUB_REPOSITORY=owner/name}
-WORK=${RUNNER_TEMP:-/tmp}/setup-build-mirror
-# The branch of ubuntu-setup-script whose build tools say what to mirror.
-USS_REF=${USS_REF:-main}
-TOOLS_URL=${TOOLS_URL:-https://raw.githubusercontent.com/droplinxuser/ubuntu-setup-script/$USS_REF/tools}
-rm -rf "$WORK"; mkdir -p "$WORK/cache/src" "$WORK/none"
-for t in build-common.sh php-build.sh nginx-build.sh; do
-  curl -fsSL --retry 3 "$TOOLS_URL/$t" -o "$WORK/$t"
-done
-grep -q 'PHP_BUILD_SOURCE_ONLY' "$WORK/php-build.sh" \
-  || { echo "::error::$TOOLS_URL/php-build.sh is older than 1.22 (no PHP_BUILD_SOURCE_ONLY); set USS_REF"; exit 1; }
-
-# What php-build.sh and build-common.sh expect from the environment.  The
-# config file does not exist, so every component resolves to "latest"; the
-# mirror never falls back to itself.  PHP_BUILD_SOURCE_ONLY=1 loads the
-# functions without running a command.
-export SETUP_BUILD_MIRROR=off PHP_BUILD_SOURCE_ONLY=1
-export PHP_BUILD_COMMON=$WORK/build-common.sh PHP_BUILD_CACHE=$WORK/cache
-export PHP_BUILD_ROOT=$WORK/none PHP_BUILD_CONF=$WORK/none/php-build.conf
-# shellcheck source=/dev/null
-. "$WORK/php-build.sh"
-# shellcheck disable=SC2034 # read by build-common.sh
-LOG_TAG=setup-build-mirror
+HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+# shellcheck disable=SC2034 # read by bootstrap.sh
+BOOT_NAME=mirror
+# shellcheck source=bootstrap.sh
+. "$HERE/bootstrap.sh"
 
 # Every component the three build tools fetch, except LLVM (apt.llvm.org,
-# then LLVM's own GitHub release).  zlib-ng is the default; zlib is the
-# PHP_BUILD_ZLIB=zlib alternative.  ICU is built only for intl.
-COMPONENTS=(openssl pcre2 zlib-ng zlib libxml2 libsodium gmp libiconv curl
-            libjpeg-turbo libpng libwebp libzip sqlite icu redis igbinary
-            nginx brotli ngx-brotli valkey)
+# then LLVM's own GitHub release; its Linux tarball is close to GitHub's
+# 2 GiB asset limit).  zlib-ng is the default; zlib is the PHP_BUILD_ZLIB=zlib
+# alternative.  ICU is built only for intl; ImageMagick and imagick only for
+# the opt-in imagick extension.  aws-lc is nginx's TLS library, mimalloc
+# PHP's allocator.
+COMPONENTS=(openssl aws-lc pcre2 zlib-ng zlib libxml2 libsodium gmp libiconv
+            curl libjpeg-turbo libpng libwebp libzip sqlite icu redis igbinary
+            imagemagick imagick mimalloc nginx brotli ngx-brotli valkey)
 FAIL=0
 ADDED=0 KEPT=0 MISSED=0
 
@@ -119,6 +105,31 @@ done
 # OpenSSL 4); php-build.sh's latest_of picks that line for series 8.1.
 o3=$(latest_of openssl 8.1 || true)
 if [[ -n $o3 && $o3 != "$(latest_of openssl || true)" ]]; then mirror_one openssl "$o3"; fi
+
+# Elasticsearch (installed from Elastic's apt repository, not built): the
+# newest 9.x amd64 .deb, checked against the SHA-256 of the apt index and
+# Elastic's published .sha512 before it is added.  A copy for the day a
+# version disappears upstream; servers still install it with apt.
+if es=$(es_latest) && [[ -n $es ]]; then
+  read -r esv esf essum <<<"$es"
+  deb=$WORK/cache/src/${esf##*/}
+  # Already mirrored: skip the 800 MB download (publish() would keep it anyway).
+  if gh release view elasticsearch -R "$REPO" --json assets -q '.assets[].name' 2>/dev/null \
+       | grep -xF "${deb##*/}" >/dev/null; then
+    KEPT=$(( KEPT + 1 ))
+  elif curl -fsSL --retry 3 --connect-timeout 20 --max-time 1800 "$ES_APT/$esf" -o "$deb" \
+     && [[ $(sha256sum "$deb" | awk '{print $1}') == "$essum" ]] \
+     && es512=$(curl -fsSL --retry 3 "https://artifacts.elastic.co/downloads/elasticsearch/${deb##*/}.sha512" | awk '{print $1}') \
+     && [[ $(sha512sum "$deb" | awk '{print $1}') == "$es512" ]]; then
+    publish elasticsearch "$deb"
+    rm -f "$deb"
+  else
+    echo "::warning::elasticsearch $esv: download or checksum failed; nothing mirrored this run"
+    MISSED=$(( MISSED + 1 ))
+  fi
+else
+  echo "::warning::elasticsearch: cannot read $ES_APT"
+fi
 
 echo "added $ADDED, already mirrored $KEPT, unreachable $MISSED"
 # A run that mirrored nothing at all is broken, not quiet.

@@ -6,7 +6,7 @@ on:
   # A changed component list mirrors at once, not at the next 03:17 run.
   push:
     branches: [main]
-    paths: [mirror.sh, .github/workflows/mirror.yml]
+    paths: [mirror.sh, bootstrap.sh, .github/workflows/mirror.yml]
   workflow_dispatch:
 
 permissions:
@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: ShellCheck
-        run: shellcheck -S warning mirror.sh
+        run: shellcheck -x -S warning mirror.sh bootstrap.sh
       - name: Mirror the newest source releases
         env:
           GH_TOKEN: ${{ github.token }}

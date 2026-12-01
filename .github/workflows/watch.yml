@@ -1,0 +1,51 @@
+name: watch
+
+# One release per new upstream version (watch.sh); "Watch -> Custom ->
+# Releases" on this repository turns each into a notification.
+on:
+  schedule:
+    - cron: '41 */6 * * *'
+  push:
+    branches: [main]
+    paths: [watch.sh, bootstrap.sh, ubuntu-packages.txt, .github/workflows/watch.yml]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Print what would be released; create nothing, commit nothing
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - name: ShellCheck
+        run: shellcheck -x -S warning watch.sh bootstrap.sh
+      - name: Look for new upstream versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: bash watch.sh
+      # Recorded even when one lookup failed: the releases already created
+      # must not be announced again.
+      - name: Record the versions seen
+        if: ${{ !cancelled() && inputs.dry_run != true }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add versions.tsv
+          if ! git diff --cached --quiet; then
+            git commit -q -m "versions: $(date -u '+%F %H:%M') UTC"
+            git pull -q --rebase origin main
+            git push -q origin HEAD:main
+          fi

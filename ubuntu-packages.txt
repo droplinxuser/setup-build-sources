@@ -1,0 +1,39 @@
+# Ubuntu SOURCE packages watch.sh follows on every supported LTS (22.04 and
+# up), from Launchpad's Release, Updates and Security pockets.  One name per
+# line; a name a series does not carry is skipped there.  Adding a name
+# records its current version silently; the next change notifies.
+#
+# The services setup.sh installs from Ubuntu's archive.
+mariadb           # 24.04 and later
+mariadb-10.6      # 22.04
+openssl           # system OpenSSL (sshd, apt, curl); the builds bundle their own
+curl
+# What every server exposes or trusts.
+linux             # the generic kernel (reboot to apply)
+intel-microcode   # reboot to apply
+amd64-microcode   # reboot to apply
+openssh
+glibc
+systemd
+sudo
+ca-certificates
+gnupg2
+apt
+# Tools setup.sh installs or relies on.
+git
+rsync
+logrotate
+cron
+ufw
+lz4
+xz-utils
+zlib
+libxml2
+sqlite3
+tzdata
+smartmontools
+nvme-cli
+gifsicle
+unzip
+zip
+wget
