@@ -4,7 +4,7 @@
 # both scripts resolve "the newest release" of a component with exactly the
 # code the servers run: latest_of and fetch_component from
 # tools/build-common.sh and tools/php-build.sh.  Also the Elasticsearch apt
-# index reader both scripts share.
+# index reader and the Centrifugo pin both scripts share.
 #   BOOT_NAME  names the work directory (mirror, watch).
 
 WORK=${RUNNER_TEMP:-/tmp}/setup-build-${BOOT_NAME:-mirror}
@@ -45,4 +45,26 @@ es_latest() {
         /^$/ { if (p == "elasticsearch" && v != "" && f != "" && s != "") print v, f, s; p = v = f = s = "" }
         END { if (p == "elasticsearch" && v != "" && f != "" && s != "") print v, f, s }' \
     | sort -V -k1,1 | tail -n 1
+}
+
+# Centrifugo: tools/centrifugo-build.sh installs the upstream release binary
+# (not a source build) at the version centrifugo-build.conf (the repo root,
+# beside valkey-build.conf) pins, inside its major.  A ubuntu-setup-script
+# ref older than 1.22.48 has no such file: 6.10.4, the release the USS
+# Accelerator add-on was verified on.
+CENTRIFUGO_REPO=centrifugal/centrifugo
+CENTRIFUGO_PIN=6.10.4 CENTRIFUGO_MAJOR=6
+if ! cconf=$(curl -fsSL --retry 3 "$USS_RAW/centrifugo-build.conf" 2>/dev/null); then
+  echo "::warning::$USS_RAW/centrifugo-build.conf not readable; Centrifugo pin ${CENTRIFUGO_PIN} (major ${CENTRIFUGO_MAJOR}) assumed"
+else
+  cv=$(sed -nE "s/^CENTRIFUGO_VERSION=[\"']?([0-9]+\\.[0-9]+\\.[0-9]+|latest)[\"']?\$/\\1/p" <<<"$cconf" | sed -n 1p)
+  cm=$(sed -nE "s/^CENTRIFUGO_MAJOR=[\"']?([0-9]+)[\"']?\$/\\1/p" <<<"$cconf" | sed -n 1p)
+  [[ -n $cm ]] && CENTRIFUGO_MAJOR=$cm
+  # shellcheck disable=SC2034 # read by mirror.sh
+  [[ -n $cv ]] && CENTRIFUGO_PIN=$cv
+fi
+# The newest release of the pinned major (pre-releases such as v6.10.0-rc.1
+# never match).
+centrifugo_latest() {
+  git_latest "$CENTRIFUGO_REPO" "^v(${CENTRIFUGO_MAJOR}\\.[0-9]+\\.[0-9]+)\$"
 }

@@ -8,6 +8,7 @@
 #   * every source archive the compiled builds fetch (PHP per series from
 #     8.1 up, nginx, Valkey and all their libraries, mimalloc, aws-lc,
 #     ImageMagick/imagick), looked up with the servers' own latest_of;
+#   * Centrifugo, the newest release of the major setup.sh pins;
 #   * the LLVM/Clang release the builds compile with (apt.llvm.org);
 #   * Elasticsearch 9.x (Elastic's apt repository) and Node.js (NodeSource,
 #     the major setup.sh installs);
@@ -118,6 +119,7 @@ APPLY_NGINX='`setup.sh --optimize` rebuilds nginx with it (lookups are cached fo
 APPLY_BOTH='`setup.sh --optimize` rebuilds PHP and nginx with it (lookups are cached for an hour).'
 APPLY_VALKEY='`setup.sh --optimize` rebuilds Valkey with it (lookups are cached for an hour).'
 APPLY_IMAGICK='`setup.sh --optimize` rebuilds PHP with it on servers that enabled the imagick extension.'
+APPLY_CENTRIFUGO='Pinned in `centrifugo-build.conf` until the USS Accelerator add-on is re-verified on it; a ubuntu-setup-script release moves the pin, then `setup.sh --optimize` installs it.  Servers set to `setup.sh --centrifugo version=latest` get it on the next `--optimize`.'
 
 # component | GitHub repo | release tag ({v} = version) | changelog | apply
 WATCH_BUILD=(
@@ -145,6 +147,7 @@ WATCH_BUILD=(
   "brotli|google/brotli|v{v}|https://github.com/google/brotli/releases/tag/v{v}|$APPLY_NGINX"
   "ngx-brotli|-|-|https://github.com/google/ngx_brotli/commits/master|$APPLY_NGINX"
   "valkey|valkey-io/valkey|{v}|https://github.com/valkey-io/valkey/releases/tag/{v}|$APPLY_VALKEY"
+  "centrifugo|centrifugal/centrifugo|v{v}|https://github.com/centrifugal/centrifugo/releases/tag/v{v}|$APPLY_CENTRIFUGO"
 )
 
 # {v} -> the version, {_v} -> the version with '_' for '.'.
@@ -152,7 +155,12 @@ sub() { local s=${1//\{v\}/$v}; s=${s//\{_v\}/${v//./_}}; printf '%s' "$s"; }
 
 for row in "${WATCH_BUILD[@]}"; do
   IFS='|' read -r comp repo tagt url apply <<<"$row"
-  v=$(latest_of "$comp" 2>/dev/null) || v=""
+  case $comp in
+    # A release binary, not in the build tools' latest_of: the newest of the
+    # major centrifugo-build.conf pins.
+    centrifugo) v=$(centrifugo_latest 2>/dev/null) || v="" ;;
+    *) v=$(latest_of "$comp" 2>/dev/null) || v="" ;;
+  esac
   if [[ -z $v ]]; then echo "::warning::$comp: cannot resolve the newest release"; continue; fi
   sec=unknown
   case $comp in

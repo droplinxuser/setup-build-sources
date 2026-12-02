@@ -12,6 +12,9 @@
 # it.  A server verifies the PGP signature of every nginx tarball, mirrored
 # ones too, and refuses a tarball without one.  This run adds a tarball only
 # after its signature checked out against the pinned nginx.org keys.
+#
+# Also copies, not built from source: the Elasticsearch .deb and the
+# Centrifugo release binaries (each checked against its upstream digests).
 set -Eeuo pipefail
 export LC_ALL=C
 REPO=${GITHUB_REPOSITORY:?run from GitHub Actions or set GITHUB_REPOSITORY=owner/name}
@@ -130,6 +133,55 @@ if es=$(es_latest) && [[ -n $es ]]; then
 else
   echo "::warning::elasticsearch: cannot read $ES_APT"
 fi
+
+# Centrifugo (installed from its release binary, not built): the version
+# centrifugo-build.conf pins, and the newest release of its major when
+# that is newer (hosts set to version=latest).  Both linux tarballs, the
+# release's checksums.txt and that file's Sigstore bundle.  Every file must
+# match GitHub's release digest, and each tarball its checksums.txt line too,
+# before anything is added.  The bundle and the checksums go up first, so a
+# tarball is never there without them.  The runner has no cosign: GitHub's
+# digest is the check here; a server with cosign verifies the bundle.
+mirror_centrifugo() { # version
+  local v=$1 a f want have digests line missing=0
+  local -a assets=("centrifugo_${v}_checksums.txt.sigstore.json" "centrifugo_${v}_checksums.txt"
+                   "centrifugo_${v}_linux_amd64.tar.gz" "centrifugo_${v}_linux_arm64.tar.gz")
+  # Already mirrored: skip the 45 MB download (publish() would keep it anyway).
+  have=$(gh release view centrifugo -R "$REPO" --json assets -q '.assets[].name' 2>/dev/null || true)
+  for a in "${assets[@]}"; do grep -xF "$a" <<<"$have" >/dev/null || missing=1; done
+  if (( ! missing )); then KEPT=$(( KEPT + ${#assets[@]} )); return 0; fi
+  if ! digests=$(gh api "repos/$CENTRIFUGO_REPO/releases/tags/v$v" \
+       --jq '.assets[] | "\(.digest // "-") \(.name)"' 2>/dev/null); then
+    echo "::warning::centrifugo $v: no GitHub release digests; nothing mirrored this run"
+    MISSED=$(( MISSED + 1 )); return 0
+  fi
+  for a in "${assets[@]}"; do
+    f=$WORK/cache/src/$a
+    want=$(awk -v f="$a" '$2 == f { sub(/^sha256:/, "", $1); print $1; exit }' <<<"$digests")
+    if [[ ! $want =~ ^[0-9a-f]{64}$ ]] \
+       || ! curl -fsSL --retry 3 --connect-timeout 20 --max-time 600 \
+              "https://github.com/$CENTRIFUGO_REPO/releases/download/v$v/$a" -o "$f" \
+       || [[ $(sha256sum "$f" | awk '{print $1}') != "$want" ]]; then
+      echo "::warning::centrifugo $v: $a missing, unreachable or not matching GitHub's digest; nothing mirrored this run"
+      MISSED=$(( MISSED + 1 )); return 0
+    fi
+    if [[ $a == *.tar.gz ]]; then
+      line=$(awk -v f="$a" '$2 == f || $2 == "*" f { print $1; exit }' "$WORK/cache/src/centrifugo_${v}_checksums.txt")
+      if [[ $line != "$want" ]]; then
+        echo "::error::centrifugo $v: $a does not match centrifugo_${v}_checksums.txt; nothing mirrored"
+        FAIL=1; return 0
+      fi
+    fi
+  done
+  for a in "${assets[@]}"; do publish centrifugo "$WORK/cache/src/$a"; done
+}
+cl=$(centrifugo_latest || true)
+cp=$CENTRIFUGO_PIN
+[[ $cp == latest ]] && cp=$cl
+if [[ -n $cp ]]; then mirror_centrifugo "$cp"
+else echo "::warning::centrifugo: cannot resolve the newest $CENTRIFUGO_MAJOR.x release"
+fi
+if [[ -n $cl && -n $cp && $cl != "$cp" ]] && ver_ge "$cl" "$cp"; then mirror_centrifugo "$cl"; fi
 
 echo "added $ADDED, already mirrored $KEPT, unreachable $MISSED"
 # A run that mirrored nothing at all is broken, not quiet.

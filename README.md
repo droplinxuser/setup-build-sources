@@ -10,7 +10,9 @@ The mirror holds the upstream source archives that
 compiled builds download.  Since 1.22 every PHP, nginx and Valkey on a
 setup.sh host is built from source: php-fpm and the php CLI
 (`tools/php-build.sh`), nginx (`tools/nginx-build.sh`) and Valkey
-(`tools/valkey-build.sh`).
+(`tools/valkey-build.sh`).  Centrifugo (`setup.sh --centrifugo`, 1.22.48)
+is the one exception: its upstream release binary
+(`tools/centrifugo-build.sh`).
 
 Every download in those builds already has two upstream sources (the
 project's own site, then its GitHub release or a second official mirror).
@@ -32,6 +34,11 @@ or re-tagged upstream, a site down for hours, a mirror that stalls.
     `ngx-brotli`, and the shared
     `openssl`, `pcre2` and `zlib-ng`.
   * Valkey: `valkey`.
+  * Centrifugo: `centrifugo`, the version `centrifugo-build.conf`
+    pins and the newest release of its major (for `version=latest`
+    hosts): `centrifugo_X.Y.Z_linux_amd64.tar.gz`,
+    `centrifugo_X.Y.Z_linux_arm64.tar.gz`, `centrifugo_X.Y.Z_checksums.txt`
+    and its Sigstore bundle `centrifugo_X.Y.Z_checksums.txt.sigstore.json`.
   * Elasticsearch: `elasticsearch`, the newest 9.x amd64 `.deb` of
     Elastic's apt repository, checked against the apt index's SHA-256 and
     Elastic's `.sha512`.  A copy only: servers install it with apt.
@@ -74,6 +81,12 @@ to it.
   refused and the running nginx keeps serving.
 * Valkey: a server checks the tarball against the SHA-256 in the Valkey
   project's valkey-hashes repository when that repository answers.
+* Centrifugo: a file is added only when it matches GitHub's release digest,
+  and each tarball its line of the release's `checksums.txt` too; the
+  bundle and the checksums go up before the tarballs.  A server checks a
+  mirrored tarball against GitHub's digest and `checksums.txt` exactly as
+  for a GitHub download, and the bundle with `cosign verify-blob` when cosign
+  is installed.
 
 `SETUP_BUILD_MIRROR=off` turns the mirror off on a server;
 `SETUP_BUILD_MIRROR=https://github.com/<you>/<fork>/releases/download` points
@@ -83,8 +96,8 @@ at a fork.
 
 The archives are the projects' own source releases, redistributed unmodified
 under their own licences (PHP License, BSD-2-Clause for nginx, BSD-3-Clause
-for Valkey, Apache-2.0, MIT, zlib, Unicode, public domain for SQLite,
-LGPL/GPL, Elastic License 2.0 / AGPL-3.0 / SSPL for Elasticsearch, ...);
+for Valkey, Apache-2.0 (Centrifugo among them), MIT, zlib, Unicode, public
+domain for SQLite, LGPL/GPL, Elastic License 2.0 / AGPL-3.0 / SSPL for Elasticsearch, ...);
 each archive carries its licence file.  The scripts in this
 repository are MIT-licensed (`LICENSE`).
 
@@ -105,6 +118,7 @@ changed, and starts with **`[SECURITY]`** when it is a security update:
 | PHP, newest of every series from 8.1 | php.net (the servers' `latest_of`) | php.net's `security` tag |
 | nginx | nginx.org | `*) Security:` in nginx's CHANGES |
 | Valkey, OpenSSL (and 3.x for PHP 8.1), aws-lc, PCRE2, zlib-ng, zlib, libxml2, libsodium, GMP, libiconv, curl, libjpeg-turbo, libpng, libwebp, libzip, SQLite, ICU, phpredis, igbinary, ImageMagick, imagick, mimalloc, brotli, ngx_brotli | the servers' own `latest_of` | curl's `vuln.json`; elsewhere a CVE or security wording in the GitHub release notes |
+| Centrifugo, the newest release of the major setup.sh pins | its GitHub tags | a CVE or security wording in the GitHub release notes |
 | LLVM/Clang (the compiler of the builds) | LLVM's releases, of the major apt.llvm.org carries | — |
 | Elasticsearch 9.x | Elastic's apt repository | — (links Elastic's security announcements) |
 | Node.js, the major setup.sh installs | nodejs.org | nodejs.org's `security` flag |
@@ -115,6 +129,10 @@ how to apply it:
 
 * **Source builds** (PHP, nginx, Valkey and their libraries): run
   `setup.sh --optimize` on each server; it rebuilds with the new release.
+* **Centrifugo**: pinned by `centrifugo-build.conf` until the USS
+  Accelerator add-on is re-verified on the new release; a ubuntu-setup-script
+  release moves the pin.  Hosts set to `version=latest` take it on the next
+  `--optimize`.
 * **apt packages** (Ubuntu's, MariaDB, Elasticsearch, Node.js):
   `--optimize` does **not** upgrade them.  Run
   `apt-get update && apt-get upgrade` on each server (a kernel or microcode

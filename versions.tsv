@@ -1,6 +1,7 @@
 component	version	since
 aws-lc	5.15.0	2026-12-01
 brotli	1.2.1	2026-12-01
+centrifugo	6.10.4	2026-12-02
 curl	8.23.0	2026-12-01
 elasticsearch	9.5.7	2026-12-01
 gmp	6.3.0	2026-12-01
