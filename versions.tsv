@@ -16,7 +16,7 @@ libsodium	1.0.22	2026-12-01
 libwebp	1.6.0	2026-12-01
 libxml2	2.15.4	2026-12-01
 libzip	1.12.1	2026-12-01
-llvm	23.1.6	2026-12-01
+llvm	23.1.7	2026-12-02
 mimalloc	3.7.2	2026-12-01
 nginx	1.31.10	2026-12-01
 ngx-brotli	53e0fb55f250	2026-12-01
@@ -38,7 +38,7 @@ ubuntu-22.04-ca-certificates	20261130ubuntu0.22.04.1	2026-12-01
 ubuntu-22.04-cron	3.0pl1-137ubuntu3	2026-12-01
 ubuntu-22.04-curl	7.81.0-1ubuntu1.30	2026-12-01
 ubuntu-22.04-gifsicle	1.93-2	2026-12-01
-ubuntu-22.04-git	1:2.34.1-1ubuntu1.18	2026-12-01
+ubuntu-22.04-git	1:2.34.1-1ubuntu1.20	2026-12-02
 ubuntu-22.04-glibc	2.35-0ubuntu3.18	2026-12-01
 ubuntu-22.04-gnupg2	2.2.27-3ubuntu2.5	2026-12-01
 ubuntu-22.04-intel-microcode	3.20260210.0ubuntu0.22.04.1	2026-12-01
@@ -68,7 +68,7 @@ ubuntu-24.04-ca-certificates	20261130ubuntu0.24.04.1	2026-12-01
 ubuntu-24.04-cron	3.0pl1-184ubuntu2	2026-12-01
 ubuntu-24.04-curl	8.5.0-2ubuntu10.16	2026-12-01
 ubuntu-24.04-gifsicle	1.94-1	2026-12-01
-ubuntu-24.04-git	1:2.43.0-1ubuntu7.4	2026-12-01
+ubuntu-24.04-git	1:2.43.0-1ubuntu7.5	2026-12-02
 ubuntu-24.04-glibc	2.39-0ubuntu8.12	2026-12-01
 ubuntu-24.04-gnupg2	2.4.4-2ubuntu17.6	2026-12-01
 ubuntu-24.04-intel-microcode	3.20260210.0ubuntu0.24.04.1	2026-12-01
@@ -98,7 +98,7 @@ ubuntu-26.04-ca-certificates	20261130ubuntu0.26.04.1	2026-12-01
 ubuntu-26.04-cron	3.0pl1-200ubuntu1	2026-12-01
 ubuntu-26.04-curl	8.18.0-1ubuntu2.8	2026-12-01
 ubuntu-26.04-gifsicle	1.96-1build1	2026-12-01
-ubuntu-26.04-git	1:2.53.0-1ubuntu1.1	2026-12-01
+ubuntu-26.04-git	1:2.53.0-1ubuntu1.2	2026-12-02
 ubuntu-26.04-glibc	2.43-2ubuntu2.7	2026-12-01
 ubuntu-26.04-gnupg2	2.4.8-4ubuntu3.1	2026-12-01
 ubuntu-26.04-intel-microcode	3.20260210.1ubuntu2	2026-12-01
