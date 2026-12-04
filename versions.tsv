@@ -52,7 +52,7 @@ ubuntu-22.04-openssh	1:8.9p1-3ubuntu0.18	2026-12-01
 ubuntu-22.04-openssl	3.0.2-0ubuntu1.31	2026-12-03
 ubuntu-22.04-rsync	3.2.8-0ubuntu0.22.04.1	2026-12-01
 ubuntu-22.04-smartmontools	7.2-1ubuntu0.1	2026-12-01
-ubuntu-22.04-sqlite3	3.37.2-2ubuntu0.8	2026-12-01
+ubuntu-22.04-sqlite3	3.37.2-2ubuntu0.10	2026-12-04
 ubuntu-22.04-sudo	1.9.9-1ubuntu2.7	2026-12-01
 ubuntu-22.04-systemd	249.11-0ubuntu3.23	2026-12-01
 ubuntu-22.04-tzdata	2026f-0ubuntu0.22.04.1	2026-12-01
