@@ -7,7 +7,7 @@ elasticsearch	9.5.7	2026-12-01
 gmp	6.3.0	2026-12-01
 icu	79.1	2026-12-01
 igbinary	3.2.16	2026-12-01
-imagemagick	7.1.2-36	2026-12-01
+imagemagick	7.1.2-37	2026-12-07
 imagick	3.8.1	2026-12-01
 libiconv	1.19.1	2026-12-01
 libjpeg-turbo	3.2.1	2026-12-01
@@ -103,7 +103,7 @@ ubuntu-26.04-glibc	2.43-2ubuntu2.7	2026-12-01
 ubuntu-26.04-gnupg2	2.4.8-4ubuntu3.1	2026-12-01
 ubuntu-26.04-intel-microcode	3.20260210.1ubuntu2	2026-12-01
 ubuntu-26.04-libxml2	2.15.2+dfsg-0.1ubuntu0.3	2026-12-01
-ubuntu-26.04-linux	7.0.0-44.44	2026-12-01
+ubuntu-26.04-linux	7.0.0-48.48	2026-12-07
 ubuntu-26.04-logrotate	3.22.0-1build1	2026-12-01
 ubuntu-26.04-lz4	1.10.0-8	2026-12-01
 ubuntu-26.04-mariadb	1:11.8.6-5ubuntu0.1	2026-12-01
