@@ -1,8 +1,8 @@
 component	version	since
-aws-lc	5.15.0	2026-12-01
+aws-lc	5.16.0	2026-12-09
 brotli	1.2.1	2026-12-01
 centrifugo	6.10.5	2026-12-06
-curl	8.23.0	2026-12-01
+curl	8.24.0	2026-12-09
 elasticsearch	9.6.0	2026-12-08
 gmp	6.3.0	2026-12-01
 icu	79.1	2026-12-01
@@ -20,7 +20,7 @@ llvm	23.1.7	2026-12-02
 mimalloc	3.7.2	2026-12-01
 nginx	1.31.10	2026-12-01
 ngx-brotli	53e0fb55f250	2026-12-01
-nodejs-26	26.14.0	2026-12-01
+nodejs-26	26.15.0	2026-12-09
 openssl	4.1.1	2026-12-01
 openssl-3	3.6.5	2026-12-01
 pcre2	10.49	2026-12-01
@@ -122,6 +122,6 @@ ubuntu-26.04-wget	1.25.0-2ubuntu4.4	2026-12-01
 ubuntu-26.04-xz-utils	5.8.3-1ubuntu0.1	2026-12-01
 ubuntu-26.04-zip	3.0-15ubuntu3.1	2026-12-01
 ubuntu-26.04-zlib	1:1.3.dfsg+really1.3.1-1ubuntu3.2	2026-12-01
-valkey	9.2.1	2026-12-01
+valkey	9.2.2	2026-12-09
 zlib	1.4	2026-12-01
 zlib-ng	2.3.3	2026-12-01
