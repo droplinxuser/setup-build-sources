@@ -18,7 +18,7 @@ libxml2	2.15.4	2026-12-01
 libzip	1.12.1	2026-12-01
 llvm	23.1.7	2026-12-02
 mimalloc	3.7.2	2026-12-01
-nginx	1.31.10	2026-12-01
+nginx	1.31.11	2026-12-10
 ngx-brotli	53e0fb55f250	2026-12-01
 nodejs-26	26.15.0	2026-12-09
 openssl	4.1.1	2026-12-01
@@ -93,7 +93,7 @@ ubuntu-24.04-xz-utils	5.6.1+really5.4.5-1ubuntu0.4	2026-12-01
 ubuntu-24.04-zip	3.0-13ubuntu0.3	2026-12-01
 ubuntu-24.04-zlib	1:1.3.dfsg-3.1ubuntu2.3	2026-12-01
 ubuntu-26.04-amd64-microcode	3.20251202.1ubuntu2	2026-12-01
-ubuntu-26.04-apt	3.2.1ubuntu0.1	2026-12-01
+ubuntu-26.04-apt	3.2.2ubuntu0.1	2026-12-10
 ubuntu-26.04-ca-certificates	20261130ubuntu0.26.04.1	2026-12-01
 ubuntu-26.04-cron	3.0pl1-200ubuntu1	2026-12-01
 ubuntu-26.04-curl	8.18.0-1ubuntu2.8	2026-12-01
