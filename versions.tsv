@@ -1,5 +1,5 @@
 component	version	since
-aws-lc	5.16.0	2026-12-09
+aws-lc	5.17.0	2026-12-12
 brotli	1.2.1	2026-12-01
 centrifugo	6.10.5	2026-12-06
 curl	8.24.0	2026-12-09
