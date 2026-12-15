@@ -16,14 +16,14 @@ libsodium	1.0.22	2026-12-01
 libwebp	1.6.0	2026-12-01
 libxml2	2.15.4	2026-12-01
 libzip	1.12.1	2026-12-01
-llvm	23.1.7	2026-12-02
+llvm	23.1.8	2026-12-15
 mimalloc	3.7.2	2026-12-01
 nginx	1.31.11	2026-12-10
 ngx-brotli	53e0fb55f250	2026-12-01
 nodejs-26	26.15.0	2026-12-09
 openssl	4.1.1	2026-12-01
 openssl-3	3.6.5	2026-12-01
-pcre2	10.49	2026-12-01
+pcre2	10.50	2026-12-15
 php-8.1	8.1.34	2026-12-01
 php-8.2	8.2.36	2026-12-01
 php-8.3	8.3.37	2026-12-01
@@ -53,7 +53,7 @@ ubuntu-22.04-openssl	3.0.2-0ubuntu1.31	2026-12-03
 ubuntu-22.04-rsync	3.2.8-0ubuntu0.22.04.1	2026-12-01
 ubuntu-22.04-smartmontools	7.2-1ubuntu0.1	2026-12-01
 ubuntu-22.04-sqlite3	3.37.2-2ubuntu0.10	2026-12-04
-ubuntu-22.04-sudo	1.9.9-1ubuntu2.7	2026-12-01
+ubuntu-22.04-sudo	1.9.9-1ubuntu2.8	2026-12-15
 ubuntu-22.04-systemd	249.11-0ubuntu3.23	2026-12-01
 ubuntu-22.04-tzdata	2026f-0ubuntu0.22.04.1	2026-12-01
 ubuntu-22.04-ufw	0.36.1-4ubuntu0.1	2026-12-01
@@ -83,7 +83,7 @@ ubuntu-24.04-openssl	3.0.13-0ubuntu3.18	2026-12-03
 ubuntu-24.04-rsync	3.2.8-0ubuntu0.24.04.1	2026-12-01
 ubuntu-24.04-smartmontools	7.4-2build1	2026-12-01
 ubuntu-24.04-sqlite3	3.45.1-1ubuntu2.12	2026-12-03
-ubuntu-24.04-sudo	1.9.15p5-3ubuntu5.24.04.4	2026-12-01
+ubuntu-24.04-sudo	1.9.15p5-3ubuntu5.24.04.5	2026-12-15
 ubuntu-24.04-systemd	255.4-1ubuntu8.19	2026-12-01
 ubuntu-24.04-tzdata	2026f-0ubuntu0.24.04.1	2026-12-01
 ubuntu-24.04-ufw	0.36.2-6	2026-12-01
@@ -113,7 +113,7 @@ ubuntu-26.04-openssl	3.5.5-1ubuntu3.8	2026-12-03
 ubuntu-26.04-rsync	3.5.2+ds1-2ubuntu0.26.04.1	2026-12-01
 ubuntu-26.04-smartmontools	7.5-2	2026-12-01
 ubuntu-26.04-sqlite3	3.46.1-9ubuntu0.5	2026-12-01
-ubuntu-26.04-sudo	1.9.17p2-1ubuntu3.2	2026-12-01
+ubuntu-26.04-sudo	1.9.17p2-1ubuntu3.3	2026-12-15
 ubuntu-26.04-systemd	259.9-0ubuntu0.1	2026-12-01
 ubuntu-26.04-tzdata	2026f-0ubuntu0.26.04.1	2026-12-01
 ubuntu-26.04-ufw	0.36.2-9build1	2026-12-01
