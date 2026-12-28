@@ -36,7 +36,7 @@ ubuntu-22.04-amd64-microcode	3.20191218.1ubuntu2.3	2026-12-01
 ubuntu-22.04-apt	2.4.15ubuntu0.1	2026-12-01
 ubuntu-22.04-ca-certificates	20261130ubuntu0.22.04.1	2026-12-01
 ubuntu-22.04-cron	3.0pl1-137ubuntu3	2026-12-01
-ubuntu-22.04-curl	7.81.0-1ubuntu1.32	2026-12-18
+ubuntu-22.04-curl	7.81.0-1ubuntu1.33	2026-12-28
 ubuntu-22.04-gifsicle	1.93-2	2026-12-01
 ubuntu-22.04-git	1:2.34.1-1ubuntu1.20	2026-12-02
 ubuntu-22.04-glibc	2.35-0ubuntu3.20	2026-12-23
@@ -53,7 +53,7 @@ ubuntu-22.04-openssl	3.0.2-0ubuntu1.31	2026-12-03
 ubuntu-22.04-rsync	3.2.8-0ubuntu0.22.04.2	2026-12-16
 ubuntu-22.04-smartmontools	7.2-1ubuntu0.1	2026-12-01
 ubuntu-22.04-sqlite3	3.37.2-2ubuntu0.10	2026-12-04
-ubuntu-22.04-sudo	1.9.9-1ubuntu2.8	2026-12-15
+ubuntu-22.04-sudo	1.9.9-1ubuntu2.9	2026-12-28
 ubuntu-22.04-systemd	249.11-0ubuntu3.23	2026-12-01
 ubuntu-22.04-tzdata	2026f-0ubuntu0.22.04.1	2026-12-01
 ubuntu-22.04-ufw	0.36.1-4ubuntu0.1	2026-12-01
@@ -66,7 +66,7 @@ ubuntu-24.04-amd64-microcode	3.20251202.1ubuntu0.24.04.1	2026-12-01
 ubuntu-24.04-apt	2.8.4ubuntu0.1	2026-12-01
 ubuntu-24.04-ca-certificates	20261130ubuntu0.24.04.1	2026-12-01
 ubuntu-24.04-cron	3.0pl1-184ubuntu2	2026-12-01
-ubuntu-24.04-curl	8.5.0-2ubuntu10.17	2026-12-18
+ubuntu-24.04-curl	8.5.0-2ubuntu10.18	2026-12-28
 ubuntu-24.04-gifsicle	1.94-1	2026-12-01
 ubuntu-24.04-git	1:2.43.0-1ubuntu7.5	2026-12-02
 ubuntu-24.04-glibc	2.39-0ubuntu8.14	2026-12-23
@@ -83,7 +83,7 @@ ubuntu-24.04-openssl	3.0.13-0ubuntu3.18	2026-12-03
 ubuntu-24.04-rsync	3.2.8-0ubuntu0.24.04.2	2026-12-16
 ubuntu-24.04-smartmontools	7.4-2build1	2026-12-01
 ubuntu-24.04-sqlite3	3.45.1-1ubuntu2.12	2026-12-03
-ubuntu-24.04-sudo	1.9.15p5-3ubuntu5.24.04.5	2026-12-15
+ubuntu-24.04-sudo	1.9.15p5-3ubuntu5.24.04.6	2026-12-28
 ubuntu-24.04-systemd	255.4-1ubuntu8.19	2026-12-01
 ubuntu-24.04-tzdata	2026f-0ubuntu0.24.04.1	2026-12-01
 ubuntu-24.04-ufw	0.36.2-6	2026-12-01
@@ -113,7 +113,7 @@ ubuntu-26.04-openssl	3.5.5-1ubuntu3.8	2026-12-03
 ubuntu-26.04-rsync	3.5.2+ds1-2ubuntu0.26.04.1	2026-12-01
 ubuntu-26.04-smartmontools	7.5-2	2026-12-01
 ubuntu-26.04-sqlite3	3.46.1-9ubuntu0.5	2026-12-01
-ubuntu-26.04-sudo	1.9.17p2-1ubuntu3.3	2026-12-15
+ubuntu-26.04-sudo	1.9.17p2-1ubuntu3.4	2026-12-28
 ubuntu-26.04-systemd	259.9-0ubuntu0.1	2026-12-01
 ubuntu-26.04-tzdata	2026f-0ubuntu0.26.04.1	2026-12-01
 ubuntu-26.04-ufw	0.36.2-9build1	2026-12-01
