@@ -1,7 +1,7 @@
 component	version	since
 aws-lc	5.19.0	2026-12-21
 brotli	1.2.1	2026-12-01
-centrifugo	6.10.6	2026-12-14
+centrifugo	6.11.0	2026-12-29
 curl	8.24.0	2026-12-09
 elasticsearch	9.6.0	2026-12-08
 gmp	6.3.0	2026-12-01
@@ -52,7 +52,7 @@ ubuntu-22.04-openssh	1:8.9p1-3ubuntu0.18	2026-12-01
 ubuntu-22.04-openssl	3.0.2-0ubuntu1.31	2026-12-03
 ubuntu-22.04-rsync	3.2.8-0ubuntu0.22.04.2	2026-12-16
 ubuntu-22.04-smartmontools	7.2-1ubuntu0.1	2026-12-01
-ubuntu-22.04-sqlite3	3.37.2-2ubuntu0.10	2026-12-04
+ubuntu-22.04-sqlite3	3.37.2-2ubuntu0.13	2026-12-29
 ubuntu-22.04-sudo	1.9.9-1ubuntu2.9	2026-12-28
 ubuntu-22.04-systemd	249.11-0ubuntu3.23	2026-12-01
 ubuntu-22.04-tzdata	2026f-0ubuntu0.22.04.1	2026-12-01
@@ -82,7 +82,7 @@ ubuntu-24.04-openssh	1:9.6p1-3ubuntu13.20	2026-12-01
 ubuntu-24.04-openssl	3.0.13-0ubuntu3.18	2026-12-03
 ubuntu-24.04-rsync	3.2.8-0ubuntu0.24.04.2	2026-12-16
 ubuntu-24.04-smartmontools	7.4-2build1	2026-12-01
-ubuntu-24.04-sqlite3	3.45.1-1ubuntu2.12	2026-12-03
+ubuntu-24.04-sqlite3	3.45.1-1ubuntu2.15	2026-12-29
 ubuntu-24.04-sudo	1.9.15p5-3ubuntu5.24.04.6	2026-12-28
 ubuntu-24.04-systemd	255.4-1ubuntu8.19	2026-12-01
 ubuntu-24.04-tzdata	2026f-0ubuntu0.24.04.1	2026-12-01
@@ -112,7 +112,7 @@ ubuntu-26.04-openssh	1:10.2p1-2ubuntu3.8	2026-12-01
 ubuntu-26.04-openssl	3.5.5-1ubuntu3.8	2026-12-03
 ubuntu-26.04-rsync	3.5.2+ds1-2ubuntu0.26.04.1	2026-12-01
 ubuntu-26.04-smartmontools	7.5-2	2026-12-01
-ubuntu-26.04-sqlite3	3.46.1-9ubuntu0.5	2026-12-01
+ubuntu-26.04-sqlite3	3.46.1-9ubuntu0.7	2026-12-29
 ubuntu-26.04-sudo	1.9.17p2-1ubuntu3.4	2026-12-28
 ubuntu-26.04-systemd	259.9-0ubuntu0.1	2026-12-01
 ubuntu-26.04-tzdata	2026f-0ubuntu0.26.04.1	2026-12-01
